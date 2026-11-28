@@ -4,7 +4,7 @@ featured: false
 date: 2026-07-24
 title: Log entry 1 - Starting with a map, not a toolchain
 author: Valeria Hernandez
-description: The first entry in my Engineer the docs series where I share the strategic decisions behind a docs-as-code site with an AI-assisted agentic pipeline.
+description: The first entry in my Engineer the docs series where I share the strategic decisions behind a docs-as-code site with an AI-assisted documentation pipeline.
 cover: assets/images/covers/logentry1.png
 tags:
   - agentic pipeline

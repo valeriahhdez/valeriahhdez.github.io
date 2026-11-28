@@ -34,7 +34,7 @@ Then, brainstorm the articles that answer those questions. For example, the firs
 
 This time, though, there's no product. *Engineer the docs* is about transitioning from technical writing to owning the systems that produce and maintain documentation (AI included), so the learning curve is the product itself. The good news is that I'm the main user persona, so I can tap into my own questions about the topic. The caveat is that a persona of one has blind spots, so I'll validate these choices when analytics and reader feedback are in place.
 
-And that's what I did. I dumped every question I had about docs engineering, docs as code, agentic systems, observability, measuring documentation, information architecture, linters, agent-friendly documentation, and more.
+And that's what I did. I dumped every question I had about docs engineering, docs as code, AI-assisted systems, observability, measuring documentation, information architecture, linters, agent-friendly documentation, and more.
 
 ## Deciding what makes the MVP
 
@@ -44,7 +44,7 @@ Here's what passed the test:
 
 - **Getting started:** the basics of docs as code, plus building and deploying. I need everyone finding my website to understand what I mean when I use the terms "docs engineer," "docs as code," and "docops." A docs site nobody can visit is just a hobby, so deploying belongs here too.
 - **Quality gates:** consistency and quality checks (linters) that run without me nagging myself.
-- **Agentic workflows:** some repetitive tasks can be automated with AI agents. Knowing how to build an architecture you can easily plug agents into is key.
+- **AI-assisted workflows:** some repetitive tasks can be automated with AI. Knowing how to build an architecture you can easily plug AI into is key.
 - **Content structure:** a good-enough information architecture (IA) is the foundation of everything else.
 - **Agent-friendly documentation:** agents increasingly sit between your docs and your readers.
 
@@ -66,7 +66,7 @@ The meeting was short, and me, myself, and I agreed on organizing the documentat
 
 I didn't stop at questions and categories. Following the same method from my user journey article, I also brainstormed the articles that should answer those questions. Those articles are the MVP set: each card in the diagram below is one planned article, labeled by content type (concept, tutorial, or how-to). Emphasis on "planned," as in "let's see if they stick."
 
-![Diagram of the Engineer the Docs MVP documentation structure: five categories (Getting started, Quality gates, Agentic workflows, Content structure, and Agent-friendly documentation), each with its planned articles listed beneath it.](../../assets/images/figures/docs-mvp.png){: .rounded }
+![Diagram of the Engineer the Docs MVP documentation structure: five categories (Getting started, Quality gates, AI-assisted workflows, Content structure, and Agent-friendly documentation), each with its planned articles listed beneath it.](../../assets/images/figures/docs-mvp.png){: .rounded }
 
 For readers using a screen reader, here's the same structure as a list:
 
@@ -76,9 +76,9 @@ For readers using a screen reader, here's the same structure as a list:
     - How-to: Deploy your site to GitHub Pages
 - **Quality gates**
     - How-to: Set up a GitHub Actions workflow with quality gates
-- **Agentic workflows**
-    - Concept: Agent architecture decisions
-    - Tutorial: Build a modular docs-agent framework
+- **AI-assisted workflows**
+    - Concept: LLM-assisted docs pipeline - strategic decisions
+    - Tutorial: Build a modular AI-assisted docs pipeline framework
 - **Content structure**
     - Concept: How to think about information architecture for a docs site
     - How-to: Build a content roadmap for your project
@@ -88,4 +88,4 @@ For readers using a screen reader, here's the same structure as a list:
 
 Quality gates is the thinnest category for now, with a single article. I'm fine with that for an MVP, and it gives the category room to grow.
 
-Next up: adding linters, building documentation agents, and deploying the site.
+Next up: adding linters, AI-assisted workflows, and deploying the site.

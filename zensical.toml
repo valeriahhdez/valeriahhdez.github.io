@@ -284,3 +284,18 @@ custom_checkbox = true
 # posts) is appended automatically without touching this config.
 # ----------------------------------------------------------------------------
 [project.plugins."awesome-nav"]
+
+# ----------------------------------------------------------------------------
+# Social links
+# ----------------------------------------------------------------------------
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/valeriahhdez"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/valeriahhdez/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/x-twitter"
+link = "https://x.com/valeriahhdez"
