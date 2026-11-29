@@ -3,38 +3,43 @@
   Rendered on the homepage only (see main.html).
 -#}
 <section class="why-work-with-me">
-  <h2>Why work with me</h2>
+  <h2>What I've built</h2>
   <div class="why-work-with-me__grid">
     <div class="why-work-with-me__item">
-      <h3>🧠 From complex to clear</h3>
+      <h3>API docs developers can try</h3>
       <p>
-        I specialize in translating complex, technical topics into clear,
-        user-friendly documentation. With a Ph.D. and years of research
-        experience, I approach every project with structured thinking,
-        analytical depth, and a deep respect for accuracy — skills I now
-        apply to software documentation for developers, engineers, and
-        technical end users.
+        I wrote the complete OpenAPI spec for Copado AI (24 endpoints), validated the calls in Postman and curl, and embedded an interactive Swagger UI console in the docs portal. 
+        Before that, I owned REST API documentation at Clip.
+        <a href="{{ base_url }}/portfolio/copado-ai-api-docs/">Read the case study →</a>
       </p>
     </div>
     <div class="why-work-with-me__item">
-      <h3>🤝 Collaborative by nature</h3>
+      <h3>Documentation systems, not just pages</h3>
       <p>
-        I thrive on cross-functional collaboration. Whether working with
-        physicists in academia or engineers in industry, I've consistently
-        built strong relationships with subject-matter experts. My ability
-        to ask the right questions and synthesize technical knowledge leads
-        to documentation that's not only correct — but truly helpful.
+        I audited about 148 pages and redesigned JSON Schema's docs around a customized Diátaxis model, cutting Reference nesting from four levels to two. 
+        At Copado, I led the Agentia docs homepage redesign, including a WCAG 2.2 AA audit. 
+        I write the style guides and contributing guides that keep it all consistent. <a href="{{ base_url }}/portfolio/">Read the case studies →</a>
       </p>
     </div>
     <div class="why-work-with-me__item">
-      <h3>🛠️ Beyond the docs</h3>
+      <h3>AI-assisted, human-vetted</h3>
       <p>
-        Technical writing is just the start. I've expanded my skill set to
-        include information architecture, UX research, and AI-first docs.
-        Whether I'm improving the docs' user experience, or building AI
-        systems that augment my tech writing tasks, I bring a holistic,
-        user-centered approach to every documentation project.
+        I built a release notes workflow with Claude skills and MCP that cut weekly production time by ~40%, with my review at every step. 
+        In Engineer the docs, linters handle the deterministic checks and LLM agents flag the rest for human review. <a href="https://valeriahhdez.github.io/engineer-the-docs/">See the project →</a>
       </p>
     </div>
   </div>
+</section>
+
+{#-
+  "Background" section: short context on community leadership and research training.
+  Rendered on the homepage only, below the "What I've built" section (see main.html).
+-#}
+<section class="why-work-with-me">
+  <h2>Background</h2>
+  <p>
+    I co-chaired The Good Docs Project and ran a UX research study that shaped how its templates evolve.
+    Before technical writing, I trained as a scientist (Ph.D., ENS Lyon; eight peer-reviewed papers),
+    which is where I learned to be rigorous about evidence.
+  </p>
 </section>
