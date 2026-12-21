@@ -1,14 +1,14 @@
 ---
 portfolio: true
 year: 2026
-role: technical writer
 title: Copado documentation home page redesign
 author: Valeria Hernandez
 description: A redesign of Copado's Agentia documentation home page that introduced clear user journeys and sections to serve different user intents.
-cover: assets/images/covers/copado-homepage.png
+#cover: assets/images/covers/copado-homepage.png
 tags:
   - ux
   - information architecture
+  - user journeys
 ---
 
 ## Summary
@@ -80,7 +80,6 @@ These figures come from my markup, CSS, and Chrome checks, not from user testing
  
 The page lives in a shared documentation portal, so each decision below protects pages I don't own.
  
-- One stylesheet instead of two. I merged the page styles into the ClickHelp stylesheet so the design and the accessibility fixes live in one place. A visual comparison showed 0 pixels differing from the version I had already tested.
 - Scoped global rules. The reset, link, and focus styles apply only to the home page, so they can't change other portal pages. A test page without the home page class showed no style differences.
 - Prefixed CSS variables. I renamed the page's custom properties with a prefix so they can't collide with the portal's own variables. My first rename also hit class names such as .pubItem--teal, which a check caught before delivery, so I limited the rename to real variables.
 - Original class names kept. The portal hooks into several existing class names, so I left them alone.

@@ -4,7 +4,7 @@ date: 2026-07-25
 title: Log entry 2- Building a logo and brand identity
 author: Valeria Hernandez
 description: Second entry in my Engineer the docs series where I share how I came up with a logo and brand identify.
-cover: assets/images/covers/logentry2.png
+#cover: assets/images/covers/logentry2.png
 tags:
   - illustration design
   - engineer the docs

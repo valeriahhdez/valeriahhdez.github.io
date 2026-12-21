@@ -4,7 +4,7 @@ date: 2026-07-28
 title: Log entry 3 - Choosing a static site generator (but with a plot twist)
 author: Valeria Hernandez
 description: Third entry in my Engineer the docs series where I share how I came to choose Zensical as my static site generator.
-cover: assets/images/covers/logentry3.png
+#cover: assets/images/covers/logentry3.png
 tags:
   - docs as code
   - static site generator

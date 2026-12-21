@@ -1,10 +1,10 @@
 ---
 post: true
 date: 2026-08-20
-title: Log entry 5 - Designing an AI-assisted documentation pipeline that can grow
+title: Log entry 5 - Code finds it, AI judges it, a person decides
 author: Valeria Hernandez
-description: Fifth entry in my Engineer the docs series, where I design shared pipeline infrastructure for distinct AI-assisted documentation workflows.
-cover: assets/images/covers/logentry5.png
+description: Fifth entry in my Engineer the Docs series, where I designed shared pipeline infrastructure for three AI-assisted documentation checks, and decided exactly where the model gets a say.
+#cover: assets/images/covers/logentry5.png
 tags:
   - AI-assisted documentation pipeline
   - docs as code
@@ -12,74 +12,148 @@ tags:
   - engineer the docs
 ---
 
-*This is part of a series where I document building my own docs site and the engineering systems around it, including AI-assisted workflows.*
+*This is part of a series where I document building my own docs site and the engineering systems around it, including AI-assisted workflows. The AI writes the code, I make the decisions, and I ask a lot of questions until I can put my name in all caps on what ships.*
 
-I had put “build AI-assisted documentation workflows” on the roadmap. That was the exciting part. The less exciting, more consequential question was how to support more than one without creating four unrelated scripts held together like a collage.
+Picture the pull request. Someone has added an AI step to the docs pipeline, and the job summary now lists a dozen findings: a glossary term spelled wrong here, a heading that skips a level there, an image with no alt text. It looks helpful. But the real question is *can I trust any of this without pulling an engineer in to double-check the robot?*
 
-I planned four AI-assisted workflows: drafting, a headings check, alt text suggestions, and a terminology check. I momentarily dropped drafting to focus on simpler tasks, so the pipeline needed to check terminology, heading structure, and image descriptions. Those tasks do not share the same judgment rules. But they do share a process: discover the right inputs, detect candidates, decide what matters, format the findings, and make them visible to a human reviewer.
+That's the question this entry is about. Docs that stay accurate as the product ships are only useful if the thing doing the checking can be trusted, and if nobody has to babysit it.
 
-That shared shape became the basis for the architecture.
+## Three workflows and one collage waiting to happen
 
-## The first choice: who does what?
+I had put "build AI-assisted documentation workflows" on the roadmap. That was the exciting part. The less exciting, more consequential question was how to support more than one without ending up with unrelated scripts held together like a collage.
 
-I considered three broad approaches.
+I planned four workflows: drafting, a headings check, alt text suggestions, and a terminology check. I parked drafting to focus on the narrower tasks first. So the pipeline needed to check terminology, headings, and image descriptions.
 
-**Use deterministic checks alone.** Python, parsers, and linters are fast, repeatable, and good at finding exact patterns. They can spot a heading-level skip or a glossary term with the wrong capitalization. But they cannot always tell whether a finding matters in context. A style variation in a heading might be acceptable even if it differs from the glossary.
+Three different jobs that under the hood do the same five things:
 
-**Ask an LLM to review whole documents.** That gives the model plenty of context, but also asks it to do the parts computers already handle reliably: find every match and report its location. It can miss occurrences, invent findings, or guess at line numbers. Sending whole documents also means more tokens and less predictable costs.
+- Discover the right inputs
+- Detect the candidates
+- Validate what matters
+- Format the findings
+- Make them visible to a human reviewer
 
-**Combine deterministic detection with contextual judgment.** This was the option I chose. Code finds the candidates and preserves evidence such as the exact line. An LLM reviews only the candidates that need semantic judgment. That keeps the repeatable work repeatable and uses the model where language is ambiguous.
+That overlap became the architecture. But before building anything, I had to settle the decision everything else depended on: where does an LLM actually help?
 
-The short version: tools find things; models help judge what they mean.
+## The tempting shortcut
 
-## A shared pipeline with room for distinct workflows
+The easy version is to hand the model a whole document and ask it to review it. Lots of context, one prompt, done.
 
-I mapped the common flow:
+It's also the version that hands you a confident finding on line 212 of a 140-line file.
+
+Whole-document review asks the model to do the work computers already do reliably (matching and reporting locations). Models miss occurrences, invent findings, and guess at line numbers. Sending whole documents also burns more tokens.
+
+The opposite extreme has its own problem. Deterministic checks alone (Python, parsers, linters) are fast, repeatable, and great at exact patterns. They spot a skipped heading level or a glossary term with the wrong capitalization. What they can't tell you is whether a finding matters in context. A style variation in a heading might be fine even if it differs from the glossary.
+
+So I split the work. Code finds the candidates and keeps the evidence, like the exact line. The model only sees the candidates that need semantic judgment. A person decides what to change.
+
+Code finds it. AI judges it. A person decides.
+
+## The AI-assisted pipeline's architecture
+
+Every workflow runs through the same plumbing:
 
 ```text
 Discover → Detect → Validate → Format → Report
 ```
 
-Discovery is configured explicitly. In `agents.yaml`, I specify which AI-assisted workflows are enabled and which files they can inspect. Each workflow owns its detection logic: Python uses regular expressions to find glossary-term variants for the terminology check, the headings check parses headings, and the alt text suggestions workflow finds images that need descriptions.
+### Discover: scan what I meant to scan
 
-Validation is also workflow-specific. For terminology, Groq reviews the regex matches in context and decides whether each capitalization or punctuation variant is acceptable. A separate readability check uses Vale to flag sentence length, passive voice, and complexity; AI then filters those warnings by importance. Heading hierarchy can be checked deterministically; only a context-dependent assessment would need a model. Alt text suggestions may need a vision model. “Use an LLM because this is an AI project” is not an architecture principle. It is how you end up paying tokens to confirm that a heading starts with `##`.
+Discovery is explicit and opt-in. A config file, `agents.yaml`, lists the folders and files each workflow scans. Patterns starting with `!` are excluded:
 
-Each workflow gets a result schema that describes its own domain, rather than forcing every finding into one generic issue shape. A terminology finding needs a canonical term and the variant found; a heading finding needs heading context and a suggested fix. A little extra structure is preferable to a universal schema with fields that mean different things to different workflows.
+```yaml
+sources:
+  - "**/*.md"                 # Catch-all: all Markdown in docs/
+  - "!generated/**/*.md"      # Reserved for generated API reference (not yet present)
+```
 
-The shared parts are the plumbing: configuration, document discovery, parsing utilities where tasks overlap, output dispatch, and reporting. 
+The globbing runs in two passes: collect everything that matches the positive patterns, then remove anything that matches a negative one.
 
-## A reusable pattern
+For one-off exceptions, each workflow has its own marker on the first line of a file, such as `# --no-terminology-check`. I chose workflow-specific markers over a generic `# --no-agents` so a page can skip the terminology check and still get alt text suggestions. Section-level exclusions stayed out of this first version; they'd need more parsing and edge-case handling than they're worth right now.
 
-I wanted the system to be modular so I could easily scale it. New AI-assisted workflows should fit the existing system without requiring an architectural redesign. That did not mean every workflow should be a copy of the first one.
+### Detect: flag *that*, not *why*
 
-For example, heading extraction can be a shared parsing utility because more than one workflow may need document structure. Output formatting can also use a registry: each workflow registers its JSON and Markdown formatter, and a shared dispatcher selects the requested format. That keeps report handling consistent while allowing the actual finding fields to differ.
+Each workflow owns its detection logic, but all three follow the same rule: they find candidates deterministically, classify them, and stop short of judging them.
 
-The configuration gives each workflow its own sources and options. Explicit, opt-in discovery also avoids scanning documents just because they happen to exist in the repository.
+- **Terminology check:** regular expressions find glossary-term variants and classify the mismatch (case, punctuation, abbreviation). They skip fenced code blocks, inline code, link URLs, and code fence lines.
+- **Headings check:** a shared parser walks the heading tree and flags hierarchy violations (skipped levels, excessive nesting) against the rules in `agents.yaml`.
+- **Alt text suggestions:** a classifier sorts each image into "already has alt text", "decorative, skip", or "needs a suggestion", and flags broken image paths before any model call happens.
 
-This was the balance I was after: reuse recurring infrastructure, keep domain logic close to the workflow that owns it, and avoid inventing abstractions for hypothetical future workflows.
+Every detector records the exact line number and a context snippet as evidence. Detection says *that* something looks off. *Why it matters* is the next layer's job.
 
-## CI should surface findings, not block deployment
+### Validate: the model's one job
 
-I also decided the workflows should run as non-blocking quality checks. Their reports should be visible in the GitHub Actions summary, with structured JSON saved as an artifact. That gives me both a quick human-readable review and the underlying data for later inspection.
+This is the only place the model gets a say, and it never sees a whole document.
 
-If a workflow finds an issue, a person decides what to change. If a model call fails, the report should say what could not be verified. The documentation site should still deploy while I improve the check. This is an editorial support system, not an autonomous editor with a deployment veto.
+- **Terminology check:** the model gets the glossary plus each candidate with its line and snippet, and assigns a severity (error, warning, or info) with a short reason.
+- **Headings check:** one batched call per document. The model assigns a severity and a suggested fix to each violation, and scores every heading's clarity, flagging anything below a configurable threshold with a suggested rewrite.
+- **Alt text suggestions:** one call per image. A vision model gets the image, its heading breadcrumb, and the surrounding text, then writes alt text and rates its confidence.
 
-But there's a trade-off: non-blocking checks do not enforce a strict quality gate. For this project, that is deliberate because I want to learn how useful and trustworthy the findings are before making them a condition of deployment. I didn't want to blindly trust these systems.
+Two rules apply to all three workflows:
 
-## Start with one workflow
+1. **The model has to answer in a shape I can check.** Its JSON must fit a Pydantic schema, and code validates it before anything uses it. Each workflow has its own schema, because terminology findings and heading findings need different fields.
+2. **A failed call degrades instead of breaking the pipeline.** Terminology and heading findings still get reported, as warnings without the model's judgment. Alt text falls back to a text-only model, then to a basic description built from the filename and headings.
 
-The architecture file describes a pipeline that could eventually support several AI-assisted workflows. I did not want to build all of them at once. This was an opportunity to test how easily the shared plumbing could support another workflow.
+### Format and report: put it where the reviewer already is
 
-I decided to build the terminology check first because its input is simple, the glossary gives me a clear source of truth, and it would exercise the basic pattern without introducing subjective content decisions.
+Formatters are deliberately boring. A finished report goes in, a string comes out, no config reads, no disk writes.
 
-The plan was to build it in stages:
+Each workflow registers its own JSON and Markdown formatter in a shared registry, and one `format_report()` function dispatches to them. For any future workflow this means adding a formatter without touching the existing ones.
 
-1. An entry point and mocked flow.
+Severity filtering lives here too, and only affects what's *displayed*. The total issue count and pass/fail status always reflect every finding, so the trimmed report still tells you something was left out.
+
+Then the findings go where reviewers already spend their day. In CI, the Markdown report is appended to the GitHub Actions job summary, so a reviewer can skim it without leaving the PR. The JSON is uploaded as a build artifact for anyone who wants it later.
+
+Two small decisions keep the reports honest about when a workflow ran at all:
+
+- A **path filter** skips a workflow unless the push or PR actually touched docs, the glossary, or that workflow's code.
+- A **fork-PR check** skips workflows on pull requests from forks, because GitHub withholds secrets like the Groq API key from fork runs. "Skipped, no credentials" is more honest than a job failing on a call that was never going to succeed.
+
+## You can't veto this!
+
+The last question I had to answer was about the role of these workflows in CI. Should a finding stop a deployment?
+
+For now, the answer is no. A workflow that finds issues exits non-zero, but its CI job runs with `continue-on-error`. The site still deploys. A person reads the findings and decides what to change. If a model call fails, the report says what couldn't be verified.
+
+But here's the trade-off that comes with that decision: non-blocking checks aren't a strict quality gate. This is deliberate as I don't trust these checks blindly yet. Once I have enough data to know which checks are reliable or useful, I'll consider giving them blocking permission.
+
+Until then, it's an editorial support system, not an autonomous editor with a deployment veto.
+
+## Earning the growth, one workflow at a time
+
+The architecture was designed for several workflows. I didn't build them all at once.
+
+The terminology check went first. Its input is simple, the glossary is a clear source of truth, and it exercises the whole pattern without bringing in subjective content decisions. I built it in three stages:
+
+1. An entry point and a mocked flow.
 2. Configuration and file scanning.
-3. Model call and report formatting.
+3. The model call and report formatting.
 
-That would let me validate the shape before adding the least predictable part. I was designing for growth, but I have to earn that growth one working piece at a time.
+That let me prove the shape before adding the least predictable part. I was designing for growth, but I had to earn it one working piece at a time.
 
-This architecture is not a promise that adding workflows will be effortless. It makes the recurring decisions visible: what is shared, what belongs to each workflow, where AI can help judge, and how a person sees the result.
+Some of the reuse that came out of this is shared code. One parsing utility for heading extraction, because both the headings check and alt text suggestions need document structure, and one formatter registry. Some of it is just a principle I kept applying. Every detector does the same deterministic-candidates-then-model-judgment split. Nothing enforces that; I just made the same decision every time a new workflow needed detection.
 
-Next up: putting this pattern to work with the terminology check and finding out how much of the tidy architecture survives contact with actual files and actual model responses.
+## Vibe coded, not unattended
+
+I didn't type the Python in this pipeline. An AI coding assistant did. So it's fair to ask how I can vouch for it.
+
+My answer is that the AI proposes and I decide.
+
+- **I ask the AI to apply the scientific method and try to falsify my hypotheses** (an old habit from my PhD in life sciences). Before anything gets built, I ask for alternative solutions, the pros and cons of each, the edge cases, trade-offs, unintended consequences, and the blind spots I'm not seeing.
+- **I get second opinions.** I don't have engineers to review with on this project, so I take one model's suggestion to other models and ask them to poke holes in it.
+- **I read until I can explain it.** I read the code and ask about every part I can't explain, until I have a mental map of what each layer does and why it's there.
+
+A second model isn't a second engineer. Models can share blind spots, and an explanation of code isn't proof that the code does what it should. Proof comes from running the checks on real docs and looking at what they catch, which is exactly what's next.
+
+## What I'd tell myself at the start
+
+I used to think the hard part of AI-assisted docs was getting the prompt right. Now I think the hard part is drawing the lines around the model, so that code finds the problems, the model judges them, and a person decides what to change.
+
+Drawing those lines is a docs problem as much as an engineering one. Knowing which terminology slips are fine, which heading is unclear, and which image is decorative takes the same judgment I've been applying to documentation for years.
+
+That's the work I want to keep doing. I take a manual review that depends on someone remembering to do it, and I turn it into a checked, repeatable system, with a person exactly where judgment matters.
+
+So the next time an AI tool offers to review your docs, open the job summary and ask three questions. What did code find? What did the model judge? Where does a person decide?
+
+Code finds it. AI judges it. A person decides.
+
+**Next up:** an experiment to find out whether the terminology check actually earns its place. If I find it doesn't add value, then I'll say "hasta la vista, baby".

@@ -3,7 +3,7 @@ title: "AI Context Hub API documentation: from static reference to interactive A
 description: "An auto-generated API spec replaced with a curated 24-endpoint OpenAPI specification, scoped it against the product UI with engineering sign-off, and shipped an interactive API console in Copado's documentation portal."
 year: 2025
 portfolio: true
-cover: assets/images/covers/copado-ai-api-docs-cover.png
+# cover: assets/images/covers/copado-ai-api-docs-cover.png
 tags:
   - api documentation
   - openapi

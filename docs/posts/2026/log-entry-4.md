@@ -4,7 +4,7 @@ date: 2026-08-10
 title: Log entry 4 - Building a documentation roadmap
 author: Valeria Hernandez
 description: Fourth entry in my Engineer the docs series where I use a documentation user journey to build a documentation roadmap.
-cover: assets/images/covers/logentry4.png
+#cover: assets/images/covers/logentry4.png
 tags:
   - docs as code
   - information architecture

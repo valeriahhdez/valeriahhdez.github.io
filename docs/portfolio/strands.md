@@ -1,11 +1,10 @@
 ---
 portfolio: true
 year: 2025
-role: technical writer
 title: Strands documentation from zero
 author: Valeria Hernandez
 description: A three-month project to build a documentation website from scratch for a product that had no users yet.
-cover: assets/images/covers/strands-cover.png
+#cover: assets/images/covers/strands-cover.png
 tags:
   - ux
   - information architecture

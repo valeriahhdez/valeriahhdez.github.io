@@ -3,7 +3,7 @@ title: "Re-architecting the JSON Schema docs: information architecture, standard
 description: "A redesign of the JSON Schema documentation around a customized Diataxis model, a new style and contributing guides, and a new IA with 301 redirects."
 year: 2025
 portfolio: true
-cover: assets/images/covers/json-schema-cover.png
+#cover: assets/images/covers/json-schema-cover.png
 tags:
   - information architecture
   - diataxis

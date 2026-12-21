@@ -5,7 +5,7 @@ title: Git basics explained with a concept map
 date: 2022-08-20
 author: Valeria Hernandez
 description: This article uses a concept map to explain the basics of Git.
-cover: assets/images/covers/git-concept-map.png
+#cover: assets/images/covers/git-concept-map.png
 tags:
   - git
   - docs as code
