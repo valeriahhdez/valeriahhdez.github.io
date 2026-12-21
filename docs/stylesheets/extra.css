@@ -1,27 +1,27 @@
 /* ----------------------------------------------------------------------
-   Warm paper theme — palette, typography and the homepage post grid.
+   Editorial Wine & Alabaster theme — Soft Summer palette, typography,
+   and the homepage post grid.
    Theme override only: lives in extra_css, nothing in Zensical core is
    touched, so theme updates won't clobber it.
    ---------------------------------------------------------------------- */
 
 :root {
-  --paper: #EDE7D9;
-  --card: #F6F2E7;
-  --ink: #26261F;
-  --rule: #26261F;
-  --accent: #a36531;
-  --accent2: #3E5C4A;
-  /* Slightly darker than the #6b6a5e spec value: at #6b6a5e the
-     muted-on-paper contrast measures ~4.4:1, just under WCAG AA's 4.5:1
-     for normal-size text. This shade clears ~4.8:1 while staying in the
-     same warm-grey family. */
-  --muted: #625F52;
+  --paper: #F8F6F5;   /* Soft Alabaster */
+  --card: #F2EFEF;    /* Subtle Rose-Gray surface for cards & code */
+  --ink: #2B2A2C;     /* Soft Charcoal */
+  --rule: #E6E0DF;    /* Muted Rose-Gray for subtle borders */
+  --accent: #7F353F;  /* Dusty Burgundy */
+  --accent2: #7D4452; /* Muted Rosewood */
+  /* Cool muted gray-plum with ~6:1 contrast against --paper (#F8F6F5),
+     comfortably clearing WCAG AA (4.5:1) for normal-size text. */
+  --muted: #635B5D;
 }
 
 /* Remap Zensical/Material's own design tokens onto the palette above, so
    the rest of the theme (admonitions, tables, code blocks, footer, etc.)
-   picks up the warm paper look automatically. Only the "default" (light)
-   scheme is reskinned; the "slate" dark scheme keeps its stock colors. */
+   picks up the Editorial Wine & Alabaster look automatically. Only the
+   "default" (light) scheme is reskinned; the "slate" dark scheme keeps
+   its stock colors. */
 [data-md-color-scheme="default"] {
   --md-default-bg-color: var(--paper);
   --md-default-fg-color: var(--ink);
@@ -44,7 +44,7 @@
 
   --md-typeset-a-color: var(--accent);
   --md-typeset-color: var(--ink);
-  --md-typeset-table-color: color-mix(in srgb, var(--rule) 18%, transparent);
+  --md-typeset-table-color: var(--rule);
 
   --md-code-fg-color: var(--ink);
   --md-code-bg-color: var(--card);
@@ -101,7 +101,7 @@
   border-radius: 0.6rem;
   overflow: hidden;
   background-color: var(--card);
-  border: 0.05rem solid color-mix(in srgb, var(--rule) 15%, transparent);
+  border: 0.05rem solid var(--rule);
   color: var(--ink);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -125,7 +125,7 @@
 
 .post-card:hover,
 .post-card:focus-visible {
-  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 14%, transparent);
   transform: translateY(-0.15rem);
 }
 
@@ -221,7 +221,7 @@
   color: var(--ink);
   background: none;
   cursor: pointer;
-  border: 0.05rem solid color-mix(in srgb, var(--rule) 35%, transparent);
+  border: 0.05rem solid var(--rule);
   border-radius: 1rem;
   padding: 0.25rem 0.7rem;
 }
@@ -282,12 +282,13 @@ img.rounded {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--paper);
-  background-color: var(--accent);
+  background-color: var(--ink);
   border-radius: 2rem;
   padding: 0.55rem 1.1rem;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
+
 .hero__cta {
   display: inline-block;
   /*font-family: var(--md-code-font, "IBM Plex Mono"), "Courier New", monospace;*/
@@ -299,15 +300,16 @@ img.rounded {
   border-radius: 2rem;
   padding: 0.65rem 1.4rem;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .hero__cta:hover,
 .hero__cta:focus-visible,
 .site-button:hover,
 .site-button:focus-visible {
+  background-color: var(--ink);
   transform: translateY(-0.1rem);
-  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
 /* ----------------------------------------------------------------------
@@ -356,10 +358,12 @@ img.rounded {
   max-width: 15rem;
   aspect-ratio: 3 / 4;
   flex: 0 0 15rem;
-  padding: 0.5rem;
-  border-radius: 130px / 120px;
-  background-color: var(--paper);
-  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--ink) 15%, transparent);
+  padding: 0;
+  border: 0.35rem solid var(--accent);
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--accent);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .hero__photo,
@@ -370,7 +374,7 @@ img.rounded {
   max-width: none;
   object-fit: cover;
   object-position: center 25%;
-  border-radius: 130px / 120px;
+  border-radius: 0;
 }
 
 @media screen and (max-width: 44.9375em) {
@@ -406,7 +410,7 @@ img.rounded {
   padding: 1.6rem 1.6rem 1.4rem;
   border-radius: 0.9rem;
   background-color: var(--card);
-  border: 0.05rem solid color-mix(in srgb, var(--rule) 15%, transparent);
+  border: 0.05rem solid var(--rule);
 }
 
 .testimonial-card__mark {
@@ -480,7 +484,7 @@ img.rounded {
   border-radius: 0.6rem;
   overflow: hidden;
   background-color: var(--card);
-  border: 0.05rem solid color-mix(in srgb, var(--rule) 15%, transparent);
+  border: 0.05rem solid var(--rule);
   color: var(--ink);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -497,7 +501,7 @@ img.rounded {
 
 .portfolio-card:hover,
 .portfolio-card:focus-visible {
-  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 14%, transparent);
   transform: translateY(-0.15rem);
 }
 
