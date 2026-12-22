@@ -12,7 +12,7 @@ tags:
   - engineer the docs
 ---
 
-*This is part of a series where I document building my own docs site and the engineering systems around it, including AI-assisted workflows. The AI writes the code, I make the decisions, and I ask a lot of questions until I can put my name in all caps on what ships.*
+*This is part of a series where I document building my own docs site and the engineering systems around it, including AI-assisted workflows. The AI writes the code, I make the decisions, and I ask a lot of questions until I can put my name in all caps on what ships. [Here's how I do it](#vibe-coded-not-unattended).*
 
 Picture the pull request. Someone has added an AI step to the docs pipeline, and the job summary now lists a dozen findings: a glossary term spelled wrong here, a heading that skips a level there, an image with no alt text. It looks helpful. But the real question is *can I trust any of this without pulling an engineer in to double-check the robot?*
 
@@ -108,6 +108,8 @@ Two small decisions keep the reports honest about when a workflow ran at all:
 - A **path filter** skips a workflow unless the push or PR actually touched docs, the glossary, or that workflow's code.
 - A **fork-PR check** skips workflows on pull requests from forks, because GitHub withholds secrets like the Groq API key from fork runs. "Skipped, no credentials" is more honest than a job failing on a call that was never going to succeed.
 
+![Architecture diagram showing a five-layer AI-assisted workflow pipeline: discovery layer, detection layer (Markdown, image, and heading scans), validation layer (terminology check, alt text suggestions, and headings check via Groq API), output (GitHub post-build artifact for human review), and GitHub actions integration.](../../assets/images/figures/assisted-workflows-architecture.png){: .rounded }
+
 ## You can't veto this!
 
 The last question I had to answer was about the role of these workflows in CI. Should a finding stop a deployment?
@@ -142,7 +144,7 @@ My answer is that the AI proposes and I decide.
 - **I get second opinions.** I don't have engineers to review with on this project, so I take one model's suggestion to other models and ask them to poke holes in it.
 - **I read until I can explain it.** I read the code and ask about every part I can't explain, until I have a mental map of what each layer does and why it's there.
 
-A second model isn't a second engineer. Models can share blind spots, and an explanation of code isn't proof that the code does what it should. Proof comes from running the checks on real docs and looking at what they catch, which is exactly what's next.
+A caveat of this strategy is that a second model isn't a second engineer. Models can share blind spots, and an explanation of code isn't proof that the code does what it should. Proof comes from running the checks on real docs and looking at what they catch, which is exactly what's next.
 
 ## What I'd tell myself at the start
 
