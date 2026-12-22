@@ -17,7 +17,7 @@ tags:
 
 JSON Schema's documentation had grown fragmented; it had inconsistent style, deep navigation, and no standards for contributors. During Google Season of Docs 2024, I audited 148 pages, redesigned the information architecture around a customized Diátaxis model, wrote the documentation style and contributing guides, and shipped the new structure to the live site in the Next.js codebase, including redirects so existing links kept working.
 
-I merged five PRs, anchored by the style and contributing guides (Oct 2024) and the IA implementation (Mar 2025). I changed changed 33 files, 29 of them documentation pages.
+I merged five PRs, anchored by the style and contributing guides (Oct 2024) and the IA implementation (Mar 2025).I changed 33 files, 29 of them documentation pages.
 
 Role: Technical writer
 Program: Google Season of Docs 2024
@@ -67,10 +67,10 @@ The implementation PR changed 33 files (+718/−349): 29 documentation pages, th
 - Built a new Guides section with its own landing page for future hands-on content.
 - Restructured the navigation so foundational content ("What is a schema?" and "The basics") sits in Get started instead of buried in Reference.
 - Added descriptions of what each section holds to six landing pages: five updated and one new, for Guides.
-- Created two new parent pages in Reference, Schema composition and Schema annotations and comments, that group their related pages. <!-- VERIFY: composition.md and metadata.md are the two files added in the PR; confirm they are these two parents. -->
-- Substantially reworked four existing reference pages to fit the new structure. <!-- VERIFY: type.md, combining.md, generic.md, structuring.md had the largest diffs among existing pages; confirm what changed in each before describing it more specifically. -->
-- Retitled cards and navigation links to match the naming system, and relinked previous/next navigation across 17 further pages. <!-- VERIFY: these 17 files changed by 3 to 6 lines each; open one or two diffs to confirm they are retitles and previous/next frontmatter. -->
-- Shipped 301 redirects so existing URLs and inbound links kept resolving. <!-- VERIFY: public/_redirects gained 3 lines; confirm they are 301s and that the sentence stays unquantified. -->
+- Created two new parent pages in Reference, Schema composition and Schema annotations and comments, that group their related pages. 
+- Substantially reworked four existing reference pages to fit the new structure. 
+- Retitled cards and navigation links to match the naming system, and relinked previous/next navigation across 17 further pages. 
+- Shipped 301 redirects so existing URLs and inbound links kept resolving. 
 
 ### Collaboration
  

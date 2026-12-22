@@ -28,7 +28,7 @@ I used Claude grounded in Copado's marketing decks and connected to the in-house
 
 The previous documentation homepage assumed readers already knew where to go. It was a flat grid of eight product cards with no way to orient someone new to Copado, a legacy product sitting beside current ones, and generic descriptions that didn't say what each product does. Developer resources and release notes sat at the same level as products.
 
-he page had never been audited for accessibility. My audit found three failing success criteria across five issues: images without an `alt` attribute, no landmark regions, cards that weren't marked up as lists, a heading jump from level 1 to level 3, and no skip link.
+The page had never been audited for accessibility. My audit found three failing success criteria across five issues: images without an `alt` attribute, no landmark regions, cards that weren't marked up as lists, a heading jump from level 1 to level 3, and no skip link.
 
 ![](../assets/images/portfolio/homepage-before.png){: .rounded }
 
